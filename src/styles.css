@@ -226,3 +226,98 @@ footer{height:67px;border-top:1px solid var(--line);display:flex;justify-content
  .deal-actions .secondary-btn{font-size:9px;padding:9px}.deal-card h3{font-size:13px}
  .chat-send input{font-size:10px}
 }
+
+/* Motion system — deliberate, restrained and reduced-motion aware */
+:root {
+  --motion-fast: 160ms;
+  --motion-base: 260ms;
+  --motion-slow: 520ms;
+  --ease-out: cubic-bezier(.2,.75,.25,1);
+  --ease-spring: cubic-bezier(.2,1.35,.35,1);
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translate3d(0,12px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes card-enter {
+  from { opacity: 0; transform: translate3d(0,18px,0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes modal-enter {
+  from { opacity: 0; transform: translate3d(0,18px,0) scale(.975); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes overlay-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes clock-breathe {
+  0%,100% { transform: translateY(0) scale(1); box-shadow: 0 22px 55px #4e659526,inset 0 0 0 1px #fff; }
+  50% { transform: translateY(-5px) scale(1.025); box-shadow: 0 28px 65px #4e65952e,inset 0 0 0 1px #fff; }
+}
+@keyframes orbit-drift {
+  from { transform: rotate(-25deg) translateX(0); }
+  to { transform: rotate(-18deg) translateX(7px); }
+}
+@keyframes pill-float {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%,12px) scale(.97); }
+  to { opacity: 1; transform: translate(-50%,0) scale(1); }
+}
+main > section, main > :not(section) { animation: page-enter var(--motion-slow) var(--ease-out) both; }
+.welcome-row { animation-delay: 20ms; }
+.hero { animation: page-enter 620ms var(--ease-out) 70ms both; }
+.hero-clock { animation: clock-breathe 5.5s ease-in-out 900ms infinite; }
+.orbit-one { animation: orbit-drift 9s ease-in-out 1s infinite alternate; }
+.orbit-two { animation: orbit-drift 11s ease-in-out 1.4s infinite alternate-reverse; }
+.float-pill { animation: pill-float 5s ease-in-out infinite; }
+.pill-two { animation-delay: 850ms; }
+.service-card { animation: card-enter 480ms var(--ease-out) both; }
+.service-card:nth-child(1) { animation-delay: 35ms; }
+.service-card:nth-child(2) { animation-delay: 85ms; }
+.service-card:nth-child(3) { animation-delay: 135ms; }
+.service-card:nth-child(4) { animation-delay: 185ms; }
+.service-card:nth-child(5) { animation-delay: 235ms; }
+.category { transition: transform var(--motion-base) var(--ease-out), border-color var(--motion-fast), background var(--motion-fast), box-shadow var(--motion-base); }
+.category:hover { transform: translateY(-3px); box-shadow: 0 9px 22px #1b2b3c0a; }
+.service-card { transition: transform var(--motion-base) var(--ease-out), border-color var(--motion-fast), box-shadow var(--motion-base); }
+.service-card:hover { transform: translateY(-5px); }
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-base) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+button:active { transform: scale(.975); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid #315fd233;
+  outline-offset: 3px;
+}
+.hero-cta, .primary-btn { position: relative; overflow: hidden; }
+.hero-cta::after, .primary-btn::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(105deg,transparent 25%,#ffffff30 50%,transparent 75%);
+  transition: transform 650ms var(--ease-out); pointer-events: none;
+}
+.hero-cta:hover::after, .primary-btn:hover::after { transform: translateX(120%); }
+.round-arrow:hover { transform: translate(2px,-2px); }
+.save:hover { transform: scale(1.08); }
+.filter-tab { transition: color var(--motion-fast), background var(--motion-fast), box-shadow var(--motion-fast), transform var(--motion-fast); }
+.filter-tab.selected { animation: page-enter 220ms var(--ease-out) both; }
+.overlay { animation: overlay-enter 180ms ease-out both; }
+.overlay .modal { animation: modal-enter 360ms var(--ease-spring) both; transform-origin: center; }
+.toast { animation: toast-in 260ms var(--ease-out) both; }
+.chat-bubble { animation: card-enter 220ms var(--ease-out) both; }
+.mobile-nav { transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
+.mobile-item.active svg { animation: page-enter 220ms var(--ease-out) both; }
+@media (hover: none) {
+  .service-card:hover, .category:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
