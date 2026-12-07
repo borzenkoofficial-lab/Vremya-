@@ -39,17 +39,17 @@ export default function App(){
         <div className="discovery-visual" style={{'--profile-tint':currentDiscovery.color} as React.CSSProperties}>
           <div className="discovery-orb orb-a"/><div className="discovery-orb orb-b"/>
           <span className="discovery-initial">{currentDiscovery.person.slice(0,1)}</span>
-          <span className="online-indicator"><i/> УЧАСТНИК СООБЩЕСТВА</span>
+          <span className="online-indicator"><i/> ДЕМО-ПРОФИЛЬ</span>
           <span className="discovery-location"><MapPin size={12}/>{currentDiscovery.distance}</span>
           <span className="discovery-index">ВРЕМЯ · {String((discoveryIndex%discoveryPeople.length)+1).padStart(2,'0')}</span>
         </div>
         <div className="discovery-info"><div className="discovery-meta"><span>{currentDiscovery.category}</span><span className="match-label"><Sparkles size={12}/> НАШЁЛСЯ НАВЫК</span></div>
           <h4>{currentDiscovery.person}</h4><p className="discovery-bio">{currentDiscovery.description}</p>
-          <div className="interest-chips"><span>{currentDiscovery.category}</span><span>{currentDiscovery.mode==='TIME'?'Обмен TIME':currentDiscovery.mode==='MONEY'?'Оплата':'Гибкий формат'}</span><span>Открыт к общению</span></div>
+          <div className="interest-chips"><span>{currentDiscovery.category}</span><span>{currentDiscovery.mode==='TIME'?'Обмен TIME':currentDiscovery.mode==='MONEY'?'Оплата':'Гибкий формат'}</span><span>Можно отправить отклик</span></div>
           <div className="discovery-footer"><button className="discover-pass" onClick={nextDiscovery} aria-label="Следующий профиль"><X size={19}/></button><button className="discover-details" onClick={()=>setSelected(currentDiscovery)}>Посмотреть профиль <ArrowUpRight size={16}/></button><button className="discover-like" onClick={()=>{toggleSaved(currentDiscovery.id);nextDiscovery()}} aria-label="Сохранить человека"><Heart size={19}/></button></div>
         </div>
       </article>:<div className="empty">Пока нет доступных профилей для знакомства.</div>}
-      <div className="discover-note"><span><span className="note-dot"/> Живое сообщество</span><span>Знакомства по интересам и навыкам — не рейтинг людей.</span></div>
+      <div className="discover-note"><span><span className="note-dot"/> Демо-подборка</span><span>Знакомства по интересам и навыкам — не рейтинг людей.</span></div>
     </section>
     <section className="search-row"><div className="searchbox"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Какую услугу ты ищешь?"/></div><button className="filter-button" onClick={()=>setFilter(filter==='Все'?'За время':'Все')}><SlidersHorizontal size={18}/><span>Фильтр</span></button></section>
     <section className="section"><div className="section-heading"><div><div className="eyebrow">НАВИГАЦИЯ ПО УСЛУГАМ</div><h3>Что тебе нужно?</h3></div><button className="text-button" onClick={()=>setFilter('Все')}>Все категории <ChevronRight size={16}/></button></div><div className="category-grid">{categories.map(({name,icon:Icon},i)=><button key={name} className="category" onClick={()=>setFilter(name)}><span className={'category-icon c'+i}><Icon size={21}/></span><span>{name}</span></button>)}</div></section>
