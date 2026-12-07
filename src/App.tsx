@@ -1,5 +1,5 @@
 import { FormEvent, useMemo, useState } from 'react'
-import { ArrowLeftRight, ArrowUpRight, Bell, Check, ChevronRight, Clock3, GraduationCap, Heart, Home, Laptop, MapPin, MessageCircle, Paintbrush, Plus, Search, Send, SlidersHorizontal, Truck, UserRound, Wrench, X, Armchair } from 'lucide-react'
+import { ArrowLeftRight, ArrowUpRight, Bell, Check, ChevronRight, Clock3, GraduationCap, Heart, Home, Laptop, MapPin, MessageCircle, Paintbrush, Plus, Search, Send, SlidersHorizontal, Sparkles, Truck, UserRound, Wrench, X, Armchair } from 'lucide-react'
 
 type Mode = 'TIME' | 'MONEY' | 'MIX'
 type Service = { id:number; title:string; category:string; person:string; price:string; time:string; rating:string; reviews:number; distance:string; mode:Mode; image:string; color:string; description:string }
