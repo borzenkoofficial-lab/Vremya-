@@ -8,8 +8,19 @@ create type public.deal_status as enum ('draft','requested','accepted','in_progr
 create type public.ledger_entry_side as enum ('debit','credit');
 create type public.dispute_status as enum ('open','reviewing','resolved','appealed','closed');
 
+create table public.users (
+  id uuid primary key default gen_random_uuid(),
+  auth_provider text not null,
+  auth_subject text not null,
+  email text,
+  phone text,
+  created_at timestamptz not null default now(),
+  unique (auth_provider, auth_subject),
+  check (email is not null or phone is not null)
+);
+
 create table public.profiles (
-  id uuid primary key references auth.users(id) on delete cascade,
+  id uuid primary key references public.users(id) on delete cascade,
   display_name text not null check (char_length(display_name) between 2 and 80),
   city text,
   district text,
